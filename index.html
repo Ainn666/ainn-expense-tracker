@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ainn Expense Tracker Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-inline">
+        <h1>💸 Ainn Tracker Pro</h1>
+        <button id="theme-toggle" class="btn-icon" title="Toggle Theme">🌙</button>
+    </div>
+
+    <div id="budget-alert" class="alert-banner hidden">⚠️ Amaran: Perbelanjaan anda telah melebihi had bajet!</div>
+
+    <div class="summary">
+        <div class="card total-balance">
+            <h3>Net Balance</h3>
+            <p id="balance">RM0.00</p>
+        </div>
+        <div class="card income">
+            <h3>Total Income</h3>
+            <p id="income">RM0.00</p>
+        </div>
+        <div class="card expense">
+            <h3>Total Expense</h3>
+            <p id="expense">RM0.00</p>
+        </div>
+        <div class="card savings">
+            <h3>Total Savings</h3>
+            <p id="savings">RM0.00</p>
+        </div>
+    </div>
+
+    <div class="grid-two-columns">
+        <div class="form-container chart-box">
+            <h2>Visual Analytics</h2>
+            <div class="chart-wrapper">
+                <canvas id="expenseChart"></canvas>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <h2>Settings & Budget</h2>
+            <div class="form-group">
+                <label for="budget-limit">Set Monthly Budget (RM)</label>
+                <input type="number" id="budget-limit" placeholder="Contoh: 1500" step="0.01">
+            </div>
+            <hr style="margin: 15px 0; border: 0; border-top: 1px solid var(--border-color);">
+            
+            <h2>Add Transaction</h2>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <input type="text" id="description" placeholder="What was this for?" required>
+                </div>
+                <div class="form-group-row">
+                    <input type="number" id="amount" placeholder="Amount" step="0.01" min="0.01" required>
+                    <select id="type">
+                        <option value="income">🟢 Income</option>
+                        <option value="expense" selected>🔴 Expense</option>
+                        <option value="savings">🔵 Savings</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-main">Add Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="filter-container">
+        <input type="text" id="search-input" placeholder="🔍 Cari transaksi...">
+        <select id="filter-type">
+            <option value="all">Semua Jenis</option>
+            <option value="income">Income Sahaja</option>
+            <option value="expense">Expense Sahaja</option>
+            <option value="savings">Savings Sahaja</option>
+        </select>
+    </div>
+
+    <div class="history-container">
+        <h2>Transaction History</h2>
+        <ul id="transaction-list"></ul>
+    </div>
+</div>
+
+<div id="edit-modal" class="modal">
+    <div class="modal-content">
+        <h2>✏️ Edit Transaksi</h2>
+        <form id="edit-form">
+            <input type="hidden" id="edit-index">
+            <div class="form-group">
+                <input type="text" id="edit-description" required>
+            </div>
+            <div class="form-group-row">
+                <input type="number" id="edit-amount" step="0.01" min="0.01" required>
+                <select id="edit-type">
+                    <option value="income">🟢 Income</option>
+                    <option value="expense">🔴 Expense</option>
+                    <option value="savings">🔵 Savings</option>
+                </select>
+            </div>
+            <div class="form-group-row" style="margin-top: 10px;">
+                <button type="button" class="btn-secondary" onclick="closeEditModal()">Batal</button>
+                <button type="submit" class="btn-main">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
